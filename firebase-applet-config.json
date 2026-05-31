@@ -1,10 +1,10 @@
 {
-  "projectId": "protean-jet-r6tp2",
-  "appId": "1:717205273842:web:42843571c7f88287c8e46b",
-  "apiKey": "AIzaSyCmQPWDG3ovOXMLYGxODZ6eOfvrm564qwQ",
-  "authDomain": "protean-jet-r6tp2.firebaseapp.com",
+  "projectId": "project-66217",
+  "appId": "1:656702141519:web:846d03597767295558263a",
+  "apiKey": "AIzaSyAS1YZN6-24fbd1tUiluJX3kUzA9qR446I",
+  "authDomain": "project-66217.firebaseapp.com",
   "firestoreDatabaseId": "ai-studio-9c2ebbec-6b83-4a92-934e-8525595a9e04",
-  "storageBucket": "protean-jet-r6tp2.firebasestorage.app",
-  "messagingSenderId": "717205273842",
-  "measurementId": ""
+  "storageBucket": "project-66217.firebasestorage.app",
+  "messagingSenderId": "656702141519",
+  "measurementId": "G-L755909047"
 }
