@@ -1,0 +1,6 @@
+{
+  "name": "Employment Resource Archive",
+  "description": "학생 취업 준비와 수업 운영을 위한 자료 저장소 및 아카이브 게시판",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

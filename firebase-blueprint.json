@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "Post": {
+      "title": "Post",
+      "description": "수업자료 아카이브 게시글",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "authorName": {
+          "type": "string"
+        },
+        "authorEmail": {
+          "type": "string"
+        },
+        "authorPhotoUrl": {
+          "type": "string"
+        },
+        "attachments": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "content",
+        "createdAt",
+        "authorName",
+        "authorEmail"
+      ]
+    }
+  },
+  "firestore": {
+    "posts/{postId}": {
+      "schema": "Post",
+      "description": "전체 교내 보충자료 및 수업 자료 보관 콜렉션"
+    }
+  }
+}

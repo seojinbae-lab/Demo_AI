@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return request.auth.token.email_verified == true;
+    }
+
+    function isSchoolStaff(email) {
+      return email == "qqkr739@gmail.com" || email.endsWith("@school.ac.kr");
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Post schema validator
+    function isValidPost(data) {
+      return data.keys().hasAll(['id', 'title', 'content', 'createdAt', 'authorName', 'authorEmail', 'authorPhotoUrl', 'attachments'])
+          && data.keys().size() == 8
+          && data.id is string && data.id.size() <= 128
+          && data.title is string && data.title.size() > 0 && data.title.size() <= 500
+          && data.content is string && data.content.size() > 0 && data.content.size() <= 100000
+          && data.createdAt is string && data.createdAt.size() == 10
+          && data.authorName is string && data.authorName.size() <= 128
+          && data.authorEmail is string && data.authorEmail.size() <= 128
+          && (data.authorPhotoUrl == null || data.authorPhotoUrl is string)
+          && data.attachments is list && data.attachments.size() <= 20;
+    }
+
+    // match block for posts
+    match /posts/{postId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      
+      allow create: if isSignedIn() 
+                    && isSchoolStaff(request.auth.token.email)
+                    && isValidPost(incoming())
+                    && incoming().id == postId
+                    && (request.auth.token.email == "qqkr739@gmail.com" || incoming().authorEmail == request.auth.token.email);
+
+      allow update: if isSignedIn()
+                    && (request.auth.token.email == "qqkr739@gmail.com" || request.auth.token.email == existing().authorEmail)
+                    && isValidPost(incoming())
+                    && incoming().id == existing().id
+                    && incoming().createdAt == existing().createdAt
+                    && (request.auth.token.email == "qqkr739@gmail.com" || incoming().authorEmail == existing().authorEmail);
+
+      allow delete: if isSignedIn()
+                    && (request.auth.token.email == "qqkr739@gmail.com" || request.auth.token.email == existing().authorEmail);
+    }
+  }
+}
